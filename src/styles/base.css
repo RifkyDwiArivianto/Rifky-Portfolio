@@ -8,10 +8,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
   background-size:100% 100%,32px 32px,32px 32px}
 img{max-width:100%}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--accent-fg);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1200px;margin:0 auto;padding-block:0 var(--sp-4)}
-h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.02em}
-.eyebrow{font-family:var(--f-mono);font-size:var(--t-s);letter-spacing:.04em;color:var(--muted);margin:0 0 10px;display:flex;gap:10px;align-items:center}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.2;margin:0;text-wrap:balance;letter-spacing:0}
+.eyebrow{font-family:var(--f-mono);font-size:var(--t-s);letter-spacing:.04em;color:var(--muted);margin:0 0 12px;display:flex;gap:12px;align-items:center}
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);flex:none}
 .progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent);z-index:30}
 /* seksi */
@@ -19,6 +19,9 @@ section{padding-top:var(--section)}
 .sec-head{margin-bottom:var(--sp-4)}
 .sec-head h2{font-size:var(--t-xl)}
 .intro{color:var(--muted);max-width:52ch;margin:var(--sp-2) 0 0;font-size:var(--t-m)}
+
+/* tracking rapat hanya untuk display >= 2rem */
+@media(min-width:1000px){.sec-head h2,.contact h2,.band b{letter-spacing:-.02em}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 html.tx *{transition:background-color .2s,color .2s,border-color .2s}
