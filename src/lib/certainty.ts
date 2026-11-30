@@ -25,7 +25,7 @@ export const combineCf = (a: number, b: number) => a + b * (1 - a);
  * Menghitung CF tiap penyimpangan dari gejala yang dipilih. Gejala untuk penyimpangan yang sama
  * digabung berurutan dengan combineCf. Hasil diurutkan dari CF tertinggi.
  */
-export function diagnose(findings: Finding[], user: number): CfResult[] {
+export function diagnose(findings: Finding[], user = 1): CfResult[] {
   const byTarget = new Map<number, number[]>();
   for (const f of findings) {
     const list = byTarget.get(f.target) ?? [];
