@@ -51,7 +51,7 @@ function DiagnosisScreen({ selected, onSave }: { selected: number[]; onSave: () 
           </span>
           <span className="dp">{Math.round(result.cf * 100)}%</span>
           <div className="pb">
-            <i style={{ width: ready ? `${Math.round(result.cf * 100)}%` : 0 }} />
+            <i style={{ transform: `scaleX(${ready ? Math.round(result.cf * 100) / 100 : 0})` }} />
           </div>
         </div>
       ))}

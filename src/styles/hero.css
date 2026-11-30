@@ -7,7 +7,7 @@
 .role{font-size:var(--t-l);line-height:1.25;font-weight:600;margin:var(--sp-2) 0}
 .lead{max-width:48ch;color:var(--ink);margin:0 0 var(--sp-3);opacity:.92}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 20px;border-radius:12px;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font:inherit;font-weight:600;background:transparent;color:var(--ink);transition:transform .15s var(--ease),background .18s,color .18s,box-shadow .18s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 20px;border-radius:12px;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font:inherit;font-weight:600;background:transparent;color:var(--ink);transition:transform .15s var(--ease),background .15s,color .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
@@ -29,7 +29,6 @@
 .dual{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-l1);padding:var(--sp-3);min-width:0;position:relative}
 .dual-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:var(--sp-2)}
 .dual h2{font-size:var(--t-m)}
-.badge{font-family:var(--f-mono);font-size:var(--t-xs);color:var(--muted);border:1px dashed var(--muted);border-radius:99px;padding:4px 8px}
 .dual-body{display:grid;grid-template-columns:1fr 1px 1fr;gap:0 var(--sp-3);align-items:start}
 .dual-divider{background:var(--line);align-self:stretch}
 .pane{min-width:0}
@@ -73,7 +72,7 @@
 .dv .dn b{font-family:var(--f-mono);color:var(--accent-fg);margin-right:8px}
 .dv .dp{font-family:var(--f-mono);font-weight:600}
 .dv .pb{grid-column:1/-1;height:6px;border-radius:99px;background:var(--bg);overflow:hidden}
-.dv .pb i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.dv .pb i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .dv.top .pb i{background:var(--accent-fg)}
 .hint{font-family:var(--f-mono);font-size:var(--t-s);color:var(--muted);margin:8px 0 0}
 

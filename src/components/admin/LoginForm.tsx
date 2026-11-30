@@ -1,16 +1,23 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
 export function LoginForm() {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (loading) return;
+    if (!password) {
+      setError("Masukkan kata sandi.");
+      inputRef.current?.focus();
+      return;
+    }
     setLoading(true);
     setError("");
     try {
@@ -40,19 +47,25 @@ export function LoginForm() {
         <label className="adm-field">
           <span className="adm-label">Kata sandi</span>
           <input
+            ref={inputRef}
             type="password"
             autoComplete="current-password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (error) setError("");
+            }}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "login-error" : undefined}
             autoFocus
           />
         </label>
         {error && (
-          <p className="adm-notice error" role="alert">
+          <p id="login-error" className="adm-notice error" role="alert">
             {error}
           </p>
         )}
-        <button type="submit" className="btn primary" disabled={loading || !password}>
+        <button type="submit" className="btn primary" aria-busy={loading}>
           {loading ? "Memeriksa…" : "Masuk"}
         </button>
       </form>

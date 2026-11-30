@@ -52,7 +52,10 @@ export function AdminApp({ initial, customized: initialCustomized, connected }: 
   }, [anyDirty]);
 
   useEffect(() => {
-    if (notice) noticeRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (notice) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      noticeRef.current?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+    }
   }, [notice]);
 
   function switchSection(key: ContentKey) {

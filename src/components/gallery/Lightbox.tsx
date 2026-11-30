@@ -26,11 +26,8 @@ export function Lightbox({ title, images, onClose }: LightboxProps) {
   // fokus ke tombol tutup + kunci scroll halaman selama galeri terbuka
   useEffect(() => {
     closeRef.current?.focus();
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
+    document.documentElement.classList.add("lock");
+    return () => document.documentElement.classList.remove("lock");
   }, []);
 
   // keyboard: Esc, panah kiri/kanan, dan perangkap fokus dengan Tab
@@ -80,14 +77,14 @@ export function Lightbox({ title, images, onClose }: LightboxProps) {
             Gambar {index + 1} dari {images.length}
           </small>
         </div>
-        <button ref={closeRef} className="x" type="button" aria-label="Tutup galeri" onClick={onClose}>
+        <button ref={closeRef} className="x" type="button" aria-label="Tutup galeri" data-tip="Tutup galeri" onClick={onClose}>
           <Icon name="close" />
         </button>
       </div>
 
       <div className="lb-main" onClick={closeOnBackdrop}>
         {multi && (
-          <button className="nv prev" type="button" aria-label="Gambar sebelumnya" onClick={() => step(-1)}>
+          <button className="nv prev" type="button" aria-label="Gambar sebelumnya" data-tip="Gambar sebelumnya" data-tip-align="start" onClick={() => step(-1)}>
             <Icon name="prev" />
           </button>
         )}
@@ -103,7 +100,7 @@ export function Lightbox({ title, images, onClose }: LightboxProps) {
           />
         </figure>
         {multi && (
-          <button className="nv next" type="button" aria-label="Gambar berikutnya" onClick={() => step(1)}>
+          <button className="nv next" type="button" aria-label="Gambar berikutnya" data-tip="Gambar berikutnya" onClick={() => step(1)}>
             <Icon name="next" />
           </button>
         )}

@@ -18,8 +18,11 @@ export default async function HomePage() {
     <GalleryProvider projects={galleryProjects}>
       <ScrollProgress />
       <div className="wrap" id="top">
+        <a className="skip" href="#main">
+          Lewati ke konten utama
+        </a>
         <Navbar shortName={site.shortName} />
-        <main>
+        <main id="main" tabIndex={-1}>
           <Hero site={site} />
           <StatsBand stats={stats} />
           <ProjectsSection projects={projects} />
@@ -27,7 +30,7 @@ export default async function HomePage() {
           <CertificatesSection certificates={certificates} />
           <ContactSection site={site} />
         </main>
-        <Footer site={site} />
+        <Footer />
       </div>
     </GalleryProvider>
   );

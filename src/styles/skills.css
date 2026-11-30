@@ -1,6 +1,6 @@
 /* kemampuan */
 .skills{display:grid;gap:var(--sp-2)}
-.sk{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-l1);border-radius:16px;padding:var(--sp-3);transition:opacity .25s,border-color .2s,transform .2s;min-width:0}
+.sk{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-l1);border-radius:16px;padding:var(--sp-3);transition:opacity .2s,border-color .2s,transform .2s;min-width:0}
 .sk:hover{border-color:var(--ink)}
 .sk h3{font-family:var(--f-mono);font-size:var(--t-s);letter-spacing:.02em;color:var(--muted);font-weight:600;margin-bottom:var(--sp-2)}
 .sk ul{list-style:none;margin:0;padding:0;display:flex;gap:12px;flex-wrap:wrap}

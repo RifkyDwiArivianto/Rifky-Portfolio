@@ -1,6 +1,6 @@
 /* nav */
 .nav{position:sticky;top:max(12px,env(safe-area-inset-top,0px));z-index:20;display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);
-  margin-top:var(--sp-2);padding:8px 8px 8px 20px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);
+  margin-top:var(--sp-2);padding:8px 8px 8px 20px;background:var(--surface);
   border:1px solid var(--line);border-radius:99px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .nav strong{font-family:var(--f-display);font-size:var(--t-m);white-space:nowrap}
 .nav-dot{color:var(--accent)}
@@ -8,12 +8,12 @@
 .nav li a{display:block;padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:var(--t-m);color:var(--muted)}
 .nav li a:hover,.nav li a.on{background:var(--ink);color:var(--bg)}
 .nav-right{display:flex;gap:var(--sp-1);align-items:center}
-.icon-btn{flex:none;padding:0;aspect-ratio:1;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;font:var(--t-m) var(--f-body)}
+.icon-btn{flex:none;padding:0;aspect-ratio:1;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;font:var(--t-m) var(--f-body)}
 .icon-btn:hover{border-color:var(--ink)}
 .menu-btn{display:none}
 
 /* menu layar penuh (layar kecil) */
-.menu{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));transform:translateY(-100%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s;overflow-y:auto}
+.menu{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));transform:translateY(-100%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;overflow-y:auto}
 .menu.open{transform:none;visibility:visible;transition-delay:0s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;min-height:56px}
 .menu-head strong{font-family:var(--f-display);font-size:var(--t-m)}

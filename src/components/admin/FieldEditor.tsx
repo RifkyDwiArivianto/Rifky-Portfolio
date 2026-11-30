@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode, type SyntheticEvent } from "react";
+import { useState, type ReactNode, type SyntheticEvent, useId } from "react";
 import { emptyObject, type Field } from "@/lib/content-schema";
 import { shrinkImage } from "./image";
 
@@ -237,6 +237,7 @@ function ImageField({
 }) {
   const src = asStr(value[field.key]);
   const [status, setStatus] = useState("");
+  const labelId = useId();
 
   async function pick(file: File | undefined) {
     if (!file) return;
@@ -260,7 +261,7 @@ function ImageField({
 
   return (
     <div className="adm-field">
-      <span className="adm-label">
+      <span className="adm-label" id={labelId}>
         {field.label} <b aria-hidden="true">*</b>
       </span>
       {src && (
@@ -271,6 +272,7 @@ function ImageField({
       )}
       <input
         type="file"
+        aria-labelledby={labelId}
         accept="image/png,image/jpeg,image/webp"
         onChange={(e) => {
           const input = e.currentTarget;

@@ -14,7 +14,7 @@ interface MobileMenuProps {
   onClose: () => void;
 }
 
-/** Menu layar penuh untuk layar ≤ 860px. Dirender di luar <nav> karena backdrop-filter pada nav mengunci elemen fixed. */
+/** Menu layar penuh untuk layar ≤ 860px. Dirender di luar <nav> karena transform pada nav mengunci elemen fixed. */
 export function MobileMenu({ shortName, open, active, openerRef, onClose }: MobileMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -83,6 +83,7 @@ export function MobileMenu({ shortName, open, active, openerRef, onClose }: Mobi
           className="icon-btn"
           type="button"
           aria-label="Tutup menu"
+          data-tip="Tutup menu"
           onClick={() => {
             onClose();
             openerRef.current?.focus({ preventScroll: true });

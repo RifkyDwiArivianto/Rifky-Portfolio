@@ -32,9 +32,16 @@ export function ContactActions({ email, whatsapp }: ContactActionsProps) {
         ))}
       </div>
       <p className="msg-hint">Topik dan catatan akan disiapkan di Gmail atau WhatsApp sebelum dikirim.</p>
-      <textarea className="msg-input" value={note} onChange={(event) => setNote(event.target.value)} placeholder="Tambahkan catatan singkat (opsional)..." aria-label="Isi pesan" />
-      <a className="btn primary" href={emailUrl} target="_blank" rel="noopener noreferrer">Kirim via Gmail ↗</a>
-      <a className="btn primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Kirim via WhatsApp ↗</a>
+      <div className="msg-field">
+        <label className="msg-label" htmlFor="msg-note">
+          Catatan (opsional)
+        </label>
+        <textarea id="msg-note" className="msg-input" value={note} onChange={(event) => setNote(event.target.value)} />
+      </div>
+      <div className="msg-actions">
+        <a className="btn primary" href={emailUrl} target="_blank" rel="noopener noreferrer">Kirim via Gmail ↗</a>
+        <a className="btn primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Kirim via WhatsApp ↗</a>
+      </div>
     </div>
   );
 }

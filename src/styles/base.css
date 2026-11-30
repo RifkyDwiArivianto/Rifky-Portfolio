@@ -1,5 +1,5 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-padding-top:max(88px,calc(env(safe-area-inset-top,0px) + 76px));overflow-x:clip}
+html{scrollbar-gutter:stable;scroll-behavior:smooth;scroll-padding-top:max(88px,calc(env(safe-area-inset-top,0px) + 76px));overflow-x:clip}
 html.lock{overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--t-m);line-height:1.6;overflow-x:clip;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:max(24px,env(safe-area-inset-bottom,0px));
@@ -8,7 +8,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
   background-size:100% 100%,32px 32px,32px 32px}
 img{max-width:100%}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--accent-fg);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--accent-fg);outline-offset:3px}
 .wrap{max-width:1200px;margin:0 auto;padding-block:0 var(--sp-4)}
 h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.2;margin:0;text-wrap:balance;letter-spacing:0}
 .eyebrow{font-family:var(--f-mono);font-size:var(--t-s);letter-spacing:.04em;color:var(--muted);margin:0 0 12px;display:flex;gap:12px;align-items:center}
@@ -25,3 +25,23 @@ section{padding-top:var(--section)}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 html.tx *{transition:background-color .2s,color .2s,border-color .2s}
+
+/* area sentuh minimal 44px tanpa mengubah ukuran visual */
+.chip,.ftab,.topic-btn,.seg button,.pill.chk{position:relative}
+.chip::after,.ftab::after,.topic-btn::after,.seg button::after,.pill.chk::after{content:"";position:absolute;left:0;right:0;top:min(0px,calc(50% - 22px));bottom:min(0px,calc(50% - 22px))}
+/* lompat ke konten */
+.skip{position:fixed;left:16px;top:-120px;z-index:100;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.skip:focus{top:max(12px,env(safe-area-inset-top,0px))}
+#main:focus{outline:none}
+
+/* tooltip tombol ikon: muncul saat hover mouse dan fokus keyboard */
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;z-index:60;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:500 var(--t-s)/1.2 var(--f-body);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+[data-tip]:focus-visible::after{opacity:1}
+@media (hover:hover){[data-tip]:hover::after{opacity:1}}
+[data-tip-align="start"]::after{right:auto;left:0}
+.lb [data-tip]::after{background:#f3ead9;color:#1c1915}
+
+/* halaman 404 */
+.not-found{min-height:70vh;display:grid;align-content:center;justify-items:start;gap:16px}
+.not-found .intro{max-width:52ch;margin:0}

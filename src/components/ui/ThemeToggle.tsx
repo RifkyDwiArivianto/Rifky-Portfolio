@@ -22,7 +22,8 @@ export function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
     <button
       className="icon-btn theme-btn"
       type="button"
-      aria-label="Ganti tema terang atau gelap"
+      aria-label="Ganti tema"
+      data-tip="Ganti tema"
       onClick={toggleTheme}
     >
       <Icon name="contrast" size={20} strokeWidth={2} />

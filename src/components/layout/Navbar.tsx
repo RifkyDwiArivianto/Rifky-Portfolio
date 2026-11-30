@@ -56,6 +56,7 @@ export function Navbar({ shortName }: { shortName: string }) {
             className="icon-btn menu-btn"
             type="button"
             aria-label="Buka menu"
+            data-tip="Buka menu"
             aria-expanded={menuOpen}
             aria-controls="menu"
             onClick={() => setMenuOpen(true)}

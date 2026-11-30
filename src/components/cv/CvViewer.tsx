@@ -81,7 +81,7 @@ export function CvViewer() {
                     PDF · {cv.pages.length} halaman
                   </small>
                 </div>
-                <button ref={closeRef} className="icon-btn" type="button" aria-label="Tutup pratinjau CV" onClick={close}>
+                <button ref={closeRef} className="icon-btn" type="button" aria-label="Tutup pratinjau CV" data-tip="Tutup pratinjau CV" onClick={close}>
                   <Icon name="close" size={22} />
                 </button>
               </header>

@@ -33,7 +33,6 @@ export function UseCasePanel() {
       <div className="dual-head">
         <div className="dual-title-wrap">
           <h2 id="dual-t">Dari rancangan ke halaman</h2>
-          <span className="badge">simulasi interaktif</span>
         </div>
         <div className="seg" role="group" aria-label="Pilih tampilan">
           {VIEWS.map((item) => (

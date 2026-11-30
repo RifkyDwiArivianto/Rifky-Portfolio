@@ -1,5 +1,5 @@
 /* lightbox */
-.lb{position:fixed;inset:0;background:rgba(5,10,8,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:50;display:grid;grid-template-rows:auto 1fr auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));color:#fff}
+.lb{position:fixed;inset:0;background:rgba(5,10,8,.97);z-index:50;display:grid;grid-template-rows:auto 1fr auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));color:#fff}
 .lb[hidden]{display:none}
 .lb-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .lb-top b{font-family:var(--f-display);font-size:var(--t-m)}
@@ -32,4 +32,4 @@
   .lb-thumbs img{height:46px;width:68px}
 }
 @keyframes lbin{from{opacity:0}}
-.lb{animation:lbin .18s ease-out}
+.lb{animation:lbin .2s ease-out}

@@ -6,7 +6,8 @@ export function BackToTop() {
       href="#top"
       onClick={(e) => {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       }}
     >
       Kembali ke atas ↑
