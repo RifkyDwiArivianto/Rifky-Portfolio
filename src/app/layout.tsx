@@ -13,6 +13,7 @@ import "@/styles/skills.css";
 import "@/styles/certificates.css";
 import "@/styles/contact.css";
 import "@/styles/lightbox.css";
+import "@/styles/cv.css";
 
 const unbounded = Unbounded({ subsets: ["latin"], weight: ["700"], variable: "--font-unbounded", display: "swap" });
 const hanken = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-hanken", display: "swap" });

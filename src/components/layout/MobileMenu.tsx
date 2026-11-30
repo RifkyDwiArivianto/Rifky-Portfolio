@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import { navLinks } from "@/data/site";
+import { Icon } from "@/components/ui/Icon";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface MobileMenuProps {
   shortName: string;
   open: boolean;
   active: number;
-  /** tombol hamburger, dipakai untuk mengembalikan fokus saat menu ditutup lewat Esc/✕ */
+  /** tombol hamburger, dipakai untuk mengembalikan fokus saat menu ditutup lewat Esc/tombol tutup */
   openerRef: RefObject<HTMLButtonElement | null>;
   onClose: () => void;
 }
@@ -87,7 +88,7 @@ export function MobileMenu({ shortName, open, active, openerRef, onClose }: Mobi
             openerRef.current?.focus({ preventScroll: true });
           }}
         >
-          ✕
+          <Icon name="close" size={22} />
         </button>
       </div>
       <nav className="menu-links" aria-label="Navigasi menu">

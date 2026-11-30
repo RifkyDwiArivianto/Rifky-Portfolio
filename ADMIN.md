@@ -81,6 +81,18 @@ jadi halaman publik tidak pernah rusak.
   lewat admin) dan belum di-push, commit dulu perubahan itu, ekstrak zip, lalu cek `git diff` dan kembalikan yang
   tidak diinginkan dengan `git checkout -- <file>`.
 
+## Mengganti CV
+
+Tombol **Unduh CV** di halaman depan membuka pratinjau CV dengan pilihan unduh PDF atau buka di tab baru.
+CV-nya bukan bagian dari admin; filenya ada di folder `public/cv/`:
+
+- `CV_Rifky_Dwi_Arivianto.pdf` adalah file yang diunduh.
+- `cv-1.webp` (dan `cv-2.webp`, dst. bila lebih dari satu halaman) adalah gambar pratinjau, satu per halaman.
+  Pratinjau memakai gambar karena banyak browser HP tidak bisa menampilkan PDF langsung.
+
+Kalau CV berubah, timpa PDF-nya **dan** buat ulang gambar pratinjaunya, lalu sesuaikan daftar halaman di
+`src/data/cv.ts` (alamat gambar, lebar, dan tinggi). Cara paling mudah: kirim PDF barunya ke Claude.
+
 ## Keamanan
 
 **Sudah otomatis di kode:** cookie login `HttpOnly`, `Secure`, `SameSite=Strict` (di produksi memakai awalan `__Host-`);

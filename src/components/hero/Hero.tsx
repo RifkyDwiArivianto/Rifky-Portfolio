@@ -1,4 +1,5 @@
 import type { SiteInfo } from "@/types";
+import { CvViewer } from "@/components/cv/CvViewer";
 import { UseCasePanel } from "./UseCasePanel";
 
 export function Hero({ site }: { site: SiteInfo }) {
@@ -24,9 +25,7 @@ export function Hero({ site }: { site: SiteInfo }) {
           <a className="btn primary" href="#kontak">
             Hubungi saya
           </a>
-          <a className="btn ghost" href={site.github} target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
+          <CvViewer />
         </div>
       </div>
 

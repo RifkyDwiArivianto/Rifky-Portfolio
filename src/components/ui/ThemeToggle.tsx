@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/ui/Icon";
 import { toggleTheme } from "@/lib/theme";
 
 interface ThemeToggleProps {
@@ -11,7 +12,8 @@ export function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
   if (variant === "menu") {
     return (
       <button className="btn ghost" type="button" onClick={toggleTheme}>
-        Ganti tema ◐
+        Ganti tema
+        <Icon name="contrast" size={20} strokeWidth={2} />
       </button>
     );
   }
@@ -23,7 +25,7 @@ export function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
       aria-label="Ganti tema terang atau gelap"
       onClick={toggleTheme}
     >
-      ◐
+      <Icon name="contrast" size={20} strokeWidth={2} />
     </button>
   );
 }
