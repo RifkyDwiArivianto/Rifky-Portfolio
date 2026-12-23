@@ -22,6 +22,20 @@ export function ProjectCard({ project }: { project: Project }) {
             ))}
           </ul>
         </div>
+        {(project.demoUrl || project.repoUrl) && (
+          <div className="project-links">
+            {project.demoUrl && (
+              <a className="btn sm primary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                Coba demo ↗
+              </a>
+            )}
+            {project.repoUrl && (
+              <a className="btn sm ghost" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                Lihat kode ↗
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

@@ -107,6 +107,8 @@ export const SECTIONS: SectionSpec[] = [
         { type: "text", key: "description", label: "Deskripsi", required: true, multiline: true, max: 600 },
         { type: "lines", key: "roles", label: "Peran saya", hint: "Satu peran per baris." },
         { type: "lines", key: "tools", label: "Tools", hint: "Satu tool per baris." },
+        { type: "url", key: "demoUrl", label: "Link demo", hint: "Kosongkan untuk menyembunyikan tombol." },
+        { type: "url", key: "repoUrl", label: "Link kode (GitHub)", hint: "Kosongkan untuk menyembunyikan tombol." },
         {
           type: "select",
           key: "preview",

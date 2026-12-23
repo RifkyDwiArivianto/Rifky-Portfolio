@@ -12,6 +12,8 @@ export interface Project {
   description: string;
   roles: string[];
   tools: string[];
+  demoUrl?: string;
+  repoUrl?: string;
   /** "wide" = satu tangkapan layar lebar, "phones" = tiga layar ponsel berjajar */
   preview: "wide" | "phones";
   /** balik urutan kolom (gambar di kanan) pada layar lebar */

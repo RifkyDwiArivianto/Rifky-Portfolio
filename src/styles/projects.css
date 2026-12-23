@@ -25,6 +25,7 @@
 .roles li{display:flex;gap:12px;align-items:baseline}
 .roles li::before{content:"→";color:var(--accent);font-weight:600}
 .toolrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:var(--sp-3)}
+.project-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--sp-3)}
 .lbl{font-family:var(--f-mono);font-size:var(--t-s);letter-spacing:.02em;color:var(--muted)}
 @media(max-width:860px){.project{grid-template-columns:1fr;gap:var(--sp-4);margin-bottom:var(--sp-6)}.project.flip .stage{order:0}}
 @media(max-width:560px){.stage,.stage .shot-wide{min-height:0}.stage .shot-wide{padding:var(--sp-2)}.phones{height:300px;padding:20px 12px 0}.stage .open{right:12px;bottom:12px}}
